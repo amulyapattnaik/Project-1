@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111024">
+  <title>Hello, world!</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      color: #fff6ec;
+      background: radial-gradient(ellipse at 50% 10%, #33204c, #111024 68%);
+      font-family: Georgia, serif;
+    }
+
+    main {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: min(100%, 68rem);
+      min-height: min(35rem, 80svh);
+      overflow: hidden;
+      border: 1px solid #f8ddff35;
+      border-radius: 1.5rem;
+      background: #161226;
+      box-shadow: 0 2rem 6rem #07051180;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(circle, #e5caf975 1px, transparent 1.5px);
+      background-size: 2rem 2rem;
+      mask-image: radial-gradient(ellipse, transparent 23%, black 90%);
+    }
+
+    .orbit {
+      position: absolute;
+      z-index: -1;
+      width: min(78%, 30rem);
+      aspect-ratio: 1;
+      border: 1px solid #e7b8fc55;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1.25rem #e7b8fc0b, 0 0 0 2.5rem #e7b8fc08;
+      background: radial-gradient(circle at 40% 63%, #f171b94d, #6e56b232 50%, transparent 72%);
+      animation: turn 24s linear infinite;
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: .65rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffd9ae;
+      box-shadow: 0 0 1.25rem .25rem #fba9c2;
+      transform: translate(-50%, -50%);
+    }
+
+    h1 {
+      margin: 0;
+      padding: 1rem;
+      font-size: clamp(2.75rem, 10vw, 9rem);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: 1;
+      text-align: center;
+      text-wrap: balance;
+      text-shadow: 0 .1em .4em #160c29b3;
+    }
+
+    em { color: #ffd2b3; }
+
+    @keyframes turn { to { transform: rotate(1turn); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="orbit" aria-hidden="true"></div>
+    <h1>Hello, <em>world!</em></h1>
+  </main>
+</body>
+</html>
